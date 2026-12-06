@@ -3037,8 +3037,8 @@ window.handleAdminEspacoChange = (espaco) => {
     if (vTotal) vTotal.value = '1000.00';
     if (vPago) vPago.value = '1000.00';
   } else {
-    // Mesas: R$ 20 por pessoa padrão
-    const calc = numPessoas * 20;
+    // Mesas: R$ 25 por pessoa padrão
+    const calc = numPessoas * 25;
     if (vTotal) vTotal.value = calc.toFixed(2);
     if (vPago) vPago.value = calc.toFixed(2);
   }
@@ -3050,7 +3050,7 @@ window.handleAdminPessoasChange = (qtd) => {
     const numPessoas = parseInt(qtd || '1', 10);
     const vTotal = document.getElementById('adminResValorTotal');
     const vPago = document.getElementById('adminResValorPago');
-    const calc = numPessoas * 20;
+    const calc = numPessoas * 25;
     if (vTotal) vTotal.value = calc.toFixed(2);
     if (vPago) vPago.value = calc.toFixed(2);
   }

@@ -19,19 +19,19 @@ assert.equal(somaCapacidade, LOTACAO_MAXIMA_SALAO, 'A soma das capacidades deve 
 assert.equal(LOTACAO_MAXIMA_SALAO, 184, 'A lotação máxima do salão deve ser 184');
 console.log('  ✓ [PASSOU] Catálogo com 11 mesas e capacidade total de 184 pessoas');
 
-// 2. Cálculo de valores individuais de mesas (Pix R$ 20, Débito R$ 20, Crédito R$ 25)
+// 2. Cálculo de valores individuais de mesas (Pix R$ 25, Débito R$ 25, Crédito R$ 30)
 const calcPix4 = calcularValorReserva(4, 'pix');
-assert.equal(calcPix4.valorTotal, 80);
-assert.equal(calcPix4.valorUnitario, 20);
+assert.equal(calcPix4.valorTotal, 100);
+assert.equal(calcPix4.valorUnitario, 25);
 
 const calcDebito4 = calcularValorReserva(4, 'debito');
-assert.equal(calcDebito4.valorTotal, 80);
-assert.equal(calcDebito4.valorUnitario, 20);
+assert.equal(calcDebito4.valorTotal, 100);
+assert.equal(calcDebito4.valorUnitario, 25);
 
 const calcCredito4 = calcularValorReserva(4, 'credito');
-assert.equal(calcCredito4.valorTotal, 100);
-assert.equal(calcCredito4.valorUnitario, 25);
-console.log('  ✓ [PASSOU] Cálculos de 4 pessoas: Pix R$ 80, Débito R$ 80, Crédito R$ 100');
+assert.equal(calcCredito4.valorTotal, 120);
+assert.equal(calcCredito4.valorUnitario, 30);
+console.log('  ✓ [PASSOU] Cálculos de 4 pessoas: Pix R$ 100, Débito R$ 100, Crédito R$ 120');
 
 // 3. Validação do cálculo oficial no servidor (Asaas backend) para mesas
 const servPix = calcularPrecoOficialServidor({
@@ -40,8 +40,8 @@ const servPix = calcularPrecoOficialServidor({
   pessoas: 4,
   metodo: 'pix'
 });
-assert.equal(servPix.valor, 80);
-assert.equal(servPix.tarifaPorPessoa, 20);
+assert.equal(servPix.valor, 100);
+assert.equal(servPix.tarifaPorPessoa, 25);
 
 const servCred = calcularPrecoOficialServidor({
   tipoReserva: 'mesa',
@@ -49,8 +49,8 @@ const servCred = calcularPrecoOficialServidor({
   pessoas: 6,
   metodo: 'credito'
 });
-assert.equal(servCred.valor, 150);
-assert.equal(servCred.tarifaPorPessoa, 25);
+assert.equal(servCred.valor, 180);
+assert.equal(servCred.tarifaPorPessoa, 30);
 console.log('  ✓ [PASSOU] Validação oficial autoritativa do servidor para cobrança de mesas');
 
 // 4. Verificação de higienização de telefone

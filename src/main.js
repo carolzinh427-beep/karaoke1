@@ -2016,7 +2016,7 @@ window.mostrarResumoEPagamento = () => {
 // 7. Cliente escolhe o pagamento
 // - Salas privadas: valor único da sala inteira (Pix, Débito e Crédito sem taxa e sem valor por pessoa).
 //   Sala Green = R$ 900,00 | Sala Red = R$ 800,00 | Sala Blue = R$ 1.000,00
-// - Reserva de mesa: apenas valores individuais por pessoa (R$ 20 Pix/Débito, R$ 25 Crédito).
+// - Reserva de mesa: apenas valores individuais por pessoa (R$ 25 Pix/Débito, R$ 30 Crédito).
 window.selecionarMetodoTarifa = (metodo = 'pix') => {
   selectedMetodoTarifa = (metodo || 'pix').toLowerCase();
   const isSalaPrivada = Boolean(selectedBookingRoom);
@@ -2087,9 +2087,9 @@ window.selecionarMetodoTarifa = (metodo = 'pix') => {
     const rateDebitoMesa = document.getElementById('payCardDebitoMesaRate');
     const rateCreditoMesa = document.getElementById('payCardCreditoMesaRate');
 
-    if (ratePixMesa) ratePixMesa.innerHTML = `R$ 20<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
-    if (rateDebitoMesa) rateDebitoMesa.innerHTML = `R$ 20<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
-    if (rateCreditoMesa) rateCreditoMesa.innerHTML = `R$ 25<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
+    if (ratePixMesa) ratePixMesa.innerHTML = `R$ 25<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
+    if (rateDebitoMesa) rateDebitoMesa.innerHTML = `R$ 25<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
+    if (rateCreditoMesa) rateCreditoMesa.innerHTML = `R$ 30<span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">/pessoa</span>`;
 
     if (totalEl) totalEl.textContent = calculo.formatadoTotal;
     if (pagarValor) pagarValor.textContent = calculo.formatadoTotal;

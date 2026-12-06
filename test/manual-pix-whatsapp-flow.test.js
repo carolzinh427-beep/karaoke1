@@ -4,7 +4,7 @@
  * ==============================================================================
  * Validações obrigatórias:
  * 1. Preços de todas as mesas e salas (Red R$ 800, Green R$ 900, Blue R$ 1.000;
- *    Mesas: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25/pessoa).
+ *    Mesas: Pix R$ 25/pessoa, Débito R$ 25/pessoa, Crédito R$ 30/pessoa).
  * 2. Cálculo exato das opções de pagamento: 50% (sinal mínimo) e 100% (integral).
  * 3. Geração da mensagem do WhatsApp contendo todos os 9 campos obrigatórios:
  *    - Nome do cliente
@@ -86,10 +86,10 @@ test('1.1. Salas privativas devem manter preços fixos integrais (Red R$ 800, Gr
   }
 });
 
-test('1.2. Preços de todas as mesas do salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25/pessoa', () => {
-  assert.equal(TARIFAS_SALAO.pix, 20);
-  assert.equal(TARIFAS_SALAO.debito, 20);
-  assert.equal(TARIFAS_SALAO.credito, 25);
+test('1.2. Preços de todas as mesas do salão: Pix R$ 25/pessoa, Débito R$ 25/pessoa, Crédito R$ 30/pessoa', () => {
+  assert.equal(TARIFAS_SALAO.pix, 25);
+  assert.equal(TARIFAS_SALAO.debito, 25);
+  assert.equal(TARIFAS_SALAO.credito, 30);
 
   assert.equal(MESAS_SALAO.length, 11, 'Devem existir 11 mesas no salão');
 
@@ -97,18 +97,18 @@ test('1.2. Preços de todas as mesas do salão: Pix R$ 20/pessoa, Débito R$ 20/
     const cap = mesa.capacidade;
     // Pix
     const calcPix = calcularValorReserva(cap, 'pix');
-    assert.equal(calcPix.valorTotal, cap * 20, `${mesa.nome}: ${cap} pessoas no Pix deve ser R$ ${cap * 20}`);
-    assert.equal(calcPix.valorUnitario, 20);
+    assert.equal(calcPix.valorTotal, cap * 25, `${mesa.nome}: ${cap} pessoas no Pix deve ser R$ ${cap * 25}`);
+    assert.equal(calcPix.valorUnitario, 25);
 
     // Débito
     const calcDeb = calcularValorReserva(cap, 'debito');
-    assert.equal(calcDeb.valorTotal, cap * 20, `${mesa.nome}: ${cap} pessoas no Débito deve ser R$ ${cap * 20}`);
-    assert.equal(calcDeb.valorUnitario, 20);
+    assert.equal(calcDeb.valorTotal, cap * 25, `${mesa.nome}: ${cap} pessoas no Débito deve ser R$ ${cap * 25}`);
+    assert.equal(calcDeb.valorUnitario, 25);
 
     // Crédito
     const calcCred = calcularValorReserva(cap, 'credito');
-    assert.equal(calcCred.valorTotal, cap * 25, `${mesa.nome}: ${cap} pessoas no Crédito deve ser R$ ${cap * 25}`);
-    assert.equal(calcCred.valorUnitario, 25);
+    assert.equal(calcCred.valorTotal, cap * 30, `${mesa.nome}: ${cap} pessoas no Crédito deve ser R$ ${cap * 30}`);
+    assert.equal(calcCred.valorUnitario, 30);
   });
 });
 

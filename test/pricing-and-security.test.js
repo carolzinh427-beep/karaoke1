@@ -7,7 +7,7 @@
  * 1. Sala Red: R$ 800,00 (integral, sem sinal de 50%).
  * 2. Sala Green: R$ 900,00 (integral, inclusive com 35 convidados, nunca R$ 450 nem R$ 700).
  * 3. Sala Blue: R$ 1.000,00 (integral, nunca R$ 500).
- * 4. Mesas do Salão: preços por pessoa (Pix: R$ 20, Débito: R$ 20, Crédito: R$ 25).
+ * 4. Mesas do Salão: preços por pessoa (Pix: R$ 25, Débito: R$ 25, Crédito: R$ 30).
  * 5. Tentativa de alterar o preço pelo navegador (validação e bloqueio HTTP 400).
  * 6. Reserva pendente sem pagamento confirmado (status mantido em PENDING).
  * 7. Eventos duplicados do webhook Asaas (idempotência garantida).
@@ -149,10 +149,10 @@ test('3. Sala Blue deve ter preço fixo total integral de R$ 1.000,00', () => {
 // ----------------------------------------------------------------------------
 // 4. MESAS DO SALÃO PRINCIPAL (COBRANÇA POR PESSOA CONFORME MÉTODO)
 // ----------------------------------------------------------------------------
-test('4. Mesas do Salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25/pessoa', () => {
-  assert.equal(TARIFAS_SALAO_OFICIAIS.pix, 20);
-  assert.equal(TARIFAS_SALAO_OFICIAIS.debito, 20);
-  assert.equal(TARIFAS_SALAO_OFICIAIS.credito, 25);
+test('4. Mesas do Salão: Pix R$ 25/pessoa, Débito R$ 25/pessoa, Crédito R$ 30/pessoa', () => {
+  assert.equal(TARIFAS_SALAO_OFICIAIS.pix, 25);
+  assert.equal(TARIFAS_SALAO_OFICIAIS.debito, 25);
+  assert.equal(TARIFAS_SALAO_OFICIAIS.credito, 30);
 
   // 4 pessoas no Pix
   const calcPix = calcularPrecoOficialServidor({
@@ -161,8 +161,8 @@ test('4. Mesas do Salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25
     pessoas: 4,
     metodo: 'pix'
   });
-  assert.equal(calcPix.valor, 80, '4 pessoas x R$ 20 = R$ 80');
-  assert.equal(calcPix.tarifaPorPessoa, 20);
+  assert.equal(calcPix.valor, 100, '4 pessoas x R$ 25 = R$ 100');
+  assert.equal(calcPix.tarifaPorPessoa, 25);
 
   // 4 pessoas no Débito
   const calcDebito = calcularPrecoOficialServidor({
@@ -171,8 +171,8 @@ test('4. Mesas do Salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25
     pessoas: 4,
     metodo: 'debito'
   });
-  assert.equal(calcDebito.valor, 80, '4 pessoas x R$ 20 = R$ 80');
-  assert.equal(calcDebito.tarifaPorPessoa, 20);
+  assert.equal(calcDebito.valor, 100, '4 pessoas x R$ 25 = R$ 100');
+  assert.equal(calcDebito.tarifaPorPessoa, 25);
 
   // 4 pessoas no Crédito
   const calcCredito = calcularPrecoOficialServidor({
@@ -181,8 +181,8 @@ test('4. Mesas do Salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25
     pessoas: 4,
     metodo: 'credito'
   });
-  assert.equal(calcCredito.valor, 100, '4 pessoas x R$ 25 = R$ 100');
-  assert.equal(calcCredito.tarifaPorPessoa, 25);
+  assert.equal(calcCredito.valor, 120, '4 pessoas x R$ 30 = R$ 120');
+  assert.equal(calcCredito.tarifaPorPessoa, 30);
 
   // 10 pessoas no Crédito
   const calc10Credito = calcularPrecoOficialServidor({
@@ -191,7 +191,7 @@ test('4. Mesas do Salão: Pix R$ 20/pessoa, Débito R$ 20/pessoa, Crédito R$ 25
     pessoas: 10,
     metodo: 'credito'
   });
-  assert.equal(calc10Credito.valor, 250, '10 pessoas x R$ 25 = R$ 250');
+  assert.equal(calc10Credito.valor, 300, '10 pessoas x R$ 30 = R$ 300');
 });
 
 // ----------------------------------------------------------------------------
@@ -236,14 +236,14 @@ await asyncTest('5. Tentativa de alterar o preço pelo navegador deve ser bloque
   assert.equal(dataB.valorEsperado, 800);
   assert.equal(dataB.valorRecebido, 10);
 
-  // Caso C: Cliente escolhe Mesa 4 pessoas Crédito (R$ 100) e tenta enviar R$ 80
+  // Caso C: Cliente escolhe Mesa 4 pessoas Crédito (R$ 120) e tenta enviar R$ 100
   const { req: reqC, res: resC } = createMockHttp({
     body: {
       tipoReserva: 'mesa',
       mesaId: 'mesa-4',
       pessoas: 4,
       metodo: 'credito',
-      valor: 80, // VALOR ADULTERADO (preço de pix em vez de crédito)
+      valor: 100, // VALOR ADULTERADO (preço de pix em vez de crédito)
       codigoReserva: 'BK-TEST-003'
     }
   });
@@ -251,8 +251,8 @@ await asyncTest('5. Tentativa de alterar o preço pelo navegador deve ser bloque
   await criarCobrancaHandler(reqC, resC);
   assert.equal(resC.getStatusCode(), 400);
   const dataC = resC.getData();
-  assert.equal(dataC.valorEsperado, 100);
-  assert.equal(dataC.valorRecebido, 80);
+  assert.equal(dataC.valorEsperado, 120);
+  assert.equal(dataC.valorRecebido, 100);
 });
 
 // ----------------------------------------------------------------------------

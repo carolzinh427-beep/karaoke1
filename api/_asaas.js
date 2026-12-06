@@ -280,7 +280,7 @@ export function validarWebhookAsaas(req) {
  *    - Preço fixo total da sala, NUNCA multiplicado por quantidade de convidados.
  *    - Mesmo valor independente da forma de pagamento (Pix, Débito ou Crédito).
  * 2. Mesas do Salão Principal:
- *    - Cobrança por pessoa: Pix R$ 20, Débito R$ 20, Crédito R$ 25.
+ *    - Cobrança por pessoa: Pix R$ 25, Débito R$ 25, Crédito R$ 30.
  * ==============================================================================
  */
 
@@ -291,9 +291,9 @@ export const PRECOS_SALAS_OFICIAIS = {
 };
 
 export const TARIFAS_SALAO_OFICIAIS = {
-  pix: 20,
-  debito: 20,
-  credito: 25
+  pix: 25,
+  debito: 25,
+  credito: 30
 };
 
 /**

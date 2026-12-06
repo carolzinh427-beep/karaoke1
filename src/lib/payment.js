@@ -25,9 +25,9 @@ export const PAYMENT_STATUS = {
 };
 
 export const TARIFAS_SALAO = {
-  pix: 20,
-  debito: 20,
-  credito: 25,
+  pix: 25,
+  debito: 25,
+  credito: 30,
 };
 
 /**

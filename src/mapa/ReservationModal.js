@@ -7,7 +7,7 @@
  * - Data (padrão: hoje)
  * - Horário (padrão: 19:00)
  * - Quantidade de pessoas (até a capacidade da mesa)
- * - Forma de pagamento da entrada (Pix R$ 20, Débito R$ 20, Crédito R$ 25)
+ * - Forma de pagamento da entrada (Pix R$ 25, Débito R$ 25, Crédito R$ 30)
  * - Cálculo do valor total em tempo real
  * - Nome, WhatsApp com DDD, E-mail
  * - Botão direto: "Prosseguir para Pagamento (R$ XX,00) →"
@@ -52,7 +52,7 @@ export class ReservationModal {
             <div class="kmodal-table-badges">
               <span class="kmodal-badge-name" id="kmodalTableName">Mesa</span>
               <span class="kmodal-badge-cap" id="kmodalTableCapacity">Capacidade</span>
-              <span class="kmodal-badge-rate">Pix/Débito: R$ 20/pessoa</span>
+              <span class="kmodal-badge-rate">Pix/Débito: R$ 25/pessoa</span>
             </div>
             <div class="kmodal-age-alert" style="margin-top: 8px; font-size: 0.74rem; color: #FCA5A5; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 6px 10px; display: flex; align-items: center; gap: 6px;">
               <span><strong>16+:</strong> Proibido menor de 16 anos no Salão Principal. Para menores de 16 anos, reserve Salas Privadas.</span>
@@ -98,21 +98,21 @@ export class ReservationModal {
                 <div class="kmodal-pay-card selected" data-method="pix" id="kpayPix" role="radio" aria-checked="true" tabindex="0">
                   <div class="kmodal-pay-badge">Recomendado</div>
                   <div class="kmodal-pay-name">Pix</div>
-                  <div class="kmodal-pay-rate">R$ 20<span class="kmodal-pay-sub">/pessoa</span></div>
+                  <div class="kmodal-pay-rate">R$ 25<span class="kmodal-pay-sub">/pessoa</span></div>
                   <div class="kmodal-pay-note">Aprovação imediata</div>
                 </div>
 
                 <!-- DÉBITO -->
                 <div class="kmodal-pay-card" data-method="debito" id="kpayDebito" role="radio" aria-checked="false" tabindex="0">
                   <div class="kmodal-pay-name">Débito</div>
-                  <div class="kmodal-pay-rate">R$ 20<span class="kmodal-pay-sub">/pessoa</span></div>
+                  <div class="kmodal-pay-rate">R$ 25<span class="kmodal-pay-sub">/pessoa</span></div>
                   <div class="kmodal-pay-note">Cartão de débito</div>
                 </div>
 
                 <!-- CRÉDITO -->
                 <div class="kmodal-pay-card" data-method="credito" id="kpayCredito" role="radio" aria-checked="false" tabindex="0">
                   <div class="kmodal-pay-name">Crédito</div>
-                  <div class="kmodal-pay-rate">R$ 25<span class="kmodal-pay-sub">/pessoa</span></div>
+                  <div class="kmodal-pay-rate">R$ 30<span class="kmodal-pay-sub">/pessoa</span></div>
                   <div class="kmodal-pay-note">Cartão de crédito</div>
                 </div>
               </div>
@@ -122,9 +122,9 @@ export class ReservationModal {
             <div class="kmodal-total-box" id="kmodalTotalBox">
               <div class="kmodal-total-header">
                 <span class="kmodal-total-label">Valor Total da Reserva:</span>
-                <span class="kmodal-total-val" id="kmodalTotalVal">R$ 80,00</span>
+                <span class="kmodal-total-val" id="kmodalTotalVal">R$ 100,00</span>
               </div>
-              <div class="kmodal-total-desc" id="kmodalTotalDesc">4 pessoas × R$ 20,00 no Pix (Aprovação imediata)</div>
+              <div class="kmodal-total-desc" id="kmodalTotalDesc">4 pessoas × R$ 25,00 no Pix (Aprovação imediata)</div>
             </div>
 
             <!-- LINHA 5: DADOS DE CONTATO -->
@@ -289,8 +289,8 @@ export class ReservationModal {
     const pessoas = parseInt(pessoasSelect?.value || '4', 10);
     const metodo = this.selectedMetodo || 'pix';
 
-    // Pix e Débito: R$ 20/pessoa. Crédito: R$ 25/pessoa
-    const tarifa = metodo === 'credito' ? 25 : 20;
+    // Pix e Débito: R$ 25/pessoa. Crédito: R$ 30/pessoa
+    const tarifa = metodo === 'credito' ? 30 : 25;
     const total = pessoas * tarifa;
     const totalFormatado = `R$ ${total.toFixed(2).replace('.', ',')}`;
     const nomeMetodo = metodo === 'pix' ? 'Pix' : metodo === 'debito' ? 'Cartão de Débito' : 'Cartão de Crédito';

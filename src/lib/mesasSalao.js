@@ -11,9 +11,9 @@
 export const LOTACAO_MAXIMA_SALAO = 184;
 
 export const TAXAS_POR_PESSOA = {
-  pix: 20,
-  debito: 20,
-  credito: 25,
+  pix: 25,
+  debito: 25,
+  credito: 30,
 };
 
 export const MESAS_SALAO = [
@@ -186,9 +186,9 @@ export function validarCapacidadeMesa(mesaId, quantidadePessoas) {
 
 /**
  * Calcula o valor total conforme a forma de pagamento:
- * - Pix: R$ 20 por pessoa
- * - Débito: R$ 20 por pessoa
- * - Crédito: R$ 25 por pessoa
+ * - Pix: R$ 25 por pessoa
+ * - Débito: R$ 25 por pessoa
+ * - Crédito: R$ 30 por pessoa
  */
 export function calcularValorReserva(quantidadePessoas, metodoPagamento = 'pix') {
   const qtd = Math.max(1, parseInt(quantidadePessoas, 10) || 1);
